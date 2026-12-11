@@ -1,126 +1,266 @@
-# B&B website with a 3D tour
 
-The public website of "Alder House", a fictional five-room bed & breakfast. The page is a guided tour of a 3D model of the house: as you scroll, the roof lifts off and the camera moves from room to room, while each room's description, photo, amenities and price slide in next to it. A floor plan and the model itself are clickable, so guests can also jump straight to a room.
+<div align="center">
 
-There is no booking engine and no backend: every "Book" button links to the property's existing booking system (Booking.com, Airbnb, a channel manager or its own engine).
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090014,50:381078,100:090014&height=230&section=header&text=THE%20GRAND%20ESTATE&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=LUXURY%20%7C%203D%20%7C%20IMMERSIVE%20EXPERIENCE&descAlignY=60&descSize=15" width="100%" />
 
-| | |
-| --- | --- |
-| Framework | [Astro](https://astro.build) 7, static output |
-| 3D | [three.js](https://threejs.org) through [React Three Fiber](https://r3f.docs.pmnd.rs) and drei, in a single React island |
-| Scroll | [Lenis](https://lenis.darkroom.engineering) for smooth scrolling, [GSAP](https://gsap.com) ScrollTrigger for the card animations |
-| Model | Built by a Python script in [Blender](https://www.blender.org) 5.2 and dressed with CC0 assets from [Poly Haven](https://polyhaven.com); lighting baked with Cycles, exported as glTF with Draco and WebP |
-| Runs on | `localhost:4324` |
-| Live demo | [mattoznav.github.io/templates-bnb-website](https://mattoznav.github.io/templates-bnb-website/) |
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=19&duration=3000&pause=900&color=B987FF&center=true&vCenter=true&width=650&lines=EXPLORE+ARCHITECTURE+IN+3D;A+NEW+WAY+TO+EXPERIENCE+REAL+ESTATE;DESIGNED+AND+BUILT+BY+ONEZ+DEVELOPERS" alt="Animated typing heading" />
 
-## Requirements
+<br/>
 
-| Tool | Version | Needed for |
-| --- | --- | --- |
-| Node.js and npm | Node 22.12 or newer | running and building the site |
-| Blender | 5.2 or newer | only to change the house and rebuild the model |
+<a href="https://the-grand-estate.pages.dev/">
+<img src="https://img.shields.io/badge/✦_EXPLORE_LIVE_DEMO-9B5CFF?style=for-the-badge&logoColor=white" />
+</a>
+<a href="https://github.com/onezdevlopers-byte/THE-GRAND-ESTATE">
+<img src="https://img.shields.io/badge/⌘_VIEW_SOURCE_CODE-17121F?style=for-the-badge&logo=github&logoColor=white" />
+</a>
 
-The built model and the room photos are committed, so Blender is not needed to run the site.
+<br/><br/>
 
-## Install and run
+<img src="https://res.cloudinary.com/kiaeejek/image/upload/v1796521780/Neon_Onez_Developers_Badge.png" width="105" alt="OneZ Developers Logo" />
 
-```bash
-npm install
-npm run dev
-```
+### AN ORIGINAL DIGITAL EXPERIENCE BY ONEZ DEVELOPERS
 
-Open `http://localhost:4324`.
+</div>
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Development server with hot reload |
-| `npm run build` | Static site in `dist/`, ready for any static hosting |
-| `npm run preview` | Serves the built `dist/` locally |
-| `npm run check` | Type-checks the Astro, TypeScript and React files |
-| `npm run assets` | Downloads the CC0 models, textures and sky used by the model (once, about 850 MB) |
-| `npm run model` | Rebuilds the 3D model and the room photos with Blender (see below) |
+---
 
-## How the tour works
+<div align="center">
 
-1. `src/pages/index.astro` renders one `<section>` per stop of the tour, listed in `src/data/stops.ts`. The sections are normal HTML: the content is readable, indexable and works without JavaScript.
-2. `src/scripts/scroll.ts` turns the scroll position into a position along the tour: `2` when the third section is centred on screen, `2.5` halfway to the fourth. It also highlights the room in view on the floor plans and animates the cards.
-3. `src/components/tour/Tour.tsx` reads that position every frame. The camera moves between the `camera` and `target` points of the two nearest stops, eased so it settles at each one. The roof lifts and fades between the first and second stop.
-4. The house is drawn without lights: every surface shows a texture that already contains its lighting, baked in Blender and denoised. Screens wider than about 2000 physical pixels load `alder-house-hd.glb` (lightmaps up to 4096 px, about 9 MB); phones and smaller screens load `alder-house.glb` (half resolution, about 5.5 MB). Trees are drawn as "impostors", crossed cards carrying a render of the real tree, so millions of leaves cost a few triangles. Potted plants keep their own textures.
+# ✦ THE VISION
 
-If the device cannot run WebGL, or the visitor prefers reduced motion, the 3D is skipped and the page shows the rendered photos over a still image of the house.
+**WHAT IF VISITING A PROPERTY DIDN'T REQUIRE YOU TO LEAVE YOUR SCREEN?**
 
-## Make it your own
+</div>
 
-| What | Where |
-| --- | --- |
-| Name, village, contact, check-in times, currency | `src/data/site.ts` |
-| Booking link for every button | `bookingUrl` in `src/data/site.ts`, or per room in `src/data/stops.ts` |
-| Rooms: text, facts, amenities, price, photo | `src/data/stops.ts` |
-| Camera position of each stop | `camera` and `target` in `src/data/stops.ts` (metres, same axes as the model) |
-| Room layout for the floor plan and the model | `src/data/house.json` |
-| Colours and fonts | `src/styles/global.css` |
-| Address, travel times, "Open in Maps" link | `address`, `travel` and `mapsUrl` in `src/data/site.ts` |
-| Domain | `site` in `astro.config.mjs` |
-| Links to files in `public/` | wrap the path in `withBase()` from `src/lib/paths.ts`, so the site also works under a sub-path |
+THE GRAND ESTATE is an immersive real-estate website concept that transforms traditional property presentation into a digital architectural journey.
 
-Coordinates follow the model: `x` runs along the front of the house, `y` from the front to the back and `z` up, with the front left corner of the house at `0, 0, 0`.
+Instead of simply scrolling through ordinary website sections, visitors experience a virtual property walkthrough. As they scroll, the camera progresses through different viewpoints, bringing the building and its story to life.
 
-### The "Getting here" map
+We wanted to create something that feels less like browsing a website and more like exploring a real architectural space.
 
-The map at the bottom of the page (`src/components/Location.astro`) is an illustration of the fictional village, drawn as an inline SVG, with one route per way of arriving: pointing at "By train", "By car" or "On foot" highlights that route. For a real property, set `mapsUrl` to a Google Maps or Apple Maps share link and either redraw the SVG for the real area or replace the figure with an image or an embedded map.
+---
 
-### Using a scan of a real house
+<div align="center">
 
-For a real property, the code-built house can be replaced with a scan of the actual rooms, made with a phone app that exports glTF (photogrammetry or Gaussian splatting). Keep the same pattern: one mesh per room named `room_<slug>` so clicks on the model jump to that room, a mesh named `roof` if the tour should lift it, and the camera points in `stops.ts` moved to match. Compress the file with Draco and keep textures at 2048 px or less so it still loads quickly on mobile.
+# THE ARCHITECTURE
 
-## Rebuilding the model
+*Three perspectives. One immersive property experience.*
 
-`model/build_house.py` builds the whole scene from code: walls with their window and door openings, sash windows with stone sills and shutters, gutters and downpipes, the porch, the roof and chimney, hedges, the picket fence and the terrace. It furnishes the rooms with procedural pieces (beds, kitchen, fireplace, curtains, radiators, paintings) and CC0 models from Poly Haven (sofas, armchairs, tables, chairs, cabinets, lamps, plants, trees), and textures every surface with Poly Haven PBR materials. It then:
+</div>
 
-1. renders one photo per room with Cycles into `public/media/rooms/`
-2. bakes the light of each part into its own texture (walls, garden, roof and one per room) and denoises it with Open Image Denoise
-3. renders each tree from the side and from above for its impostor cards
-4. exports `public/models/alder-house.glb` with Draco geometry and WebP textures
+<img src="https://res.cloudinary.com/kiaeejek/image/upload/v1797013581/b9c10110-b3da-4fc6-a9f1-8ca5ce243bd1.jpg" width="100%" alt="The Grand Estate - Main architectural view" />
 
-```bash
-npm run assets                         # once: downloads the CC0 assets into model/assets/
-npm run model                          # full quality, about 75 minutes on a laptop GPU
-npm run model -- --quick               # low resolution, a few minutes, for checking changes
-npm run model -- --skip-bake           # photos only
-npm run model -- --skip-photos         # model only
-```
+<div align="center">
 
-`npm run assets` needs Python 3 and an internet connection; the files land in `model/assets/`, which git ignores. `npm run model` expects `blender` on the `PATH`. On macOS with Homebrew: `brew install --cask blender`. The script reads the room layout from `src/data/house.json`, so the floor plan on the site and the model always agree; the furniture positions are in the script itself.
+**01 — THE GRAND ESTATE**
 
-## Publish on GitHub Pages
+</div>
 
-`.github/workflows/pages.yml` builds the site and publishes it on GitHub Pages at every push to `main`. To use it in a copy of the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**. The workflow passes the Pages address to the build through `SITE_URL` and `BASE_PATH`, so the site works under `https://<user>.github.io/<repository>/`; with a custom domain the path is simply `/`.
+<img src="https://res.cloudinary.com/kiaeejek/image/upload/v1797013601/3693c747-1d20-4447-85f0-cf3641970d60.jpg" width="100%" alt="The Grand Estate - Property view two" />
 
-## Structure
+<div align="center">
 
-```
-model/build_house.py       Blender script: model, photos, bake, export
-model/fetch_assets.py      Downloads the CC0 assets the model uses
-public/models/             The exported model
-public/media/rooms/        Room photos rendered from the model
-public/draco/              Draco decoder used by the glTF loader
-src/data/                  Site settings, tour stops, house layout
-src/components/tour/       The React Three Fiber scene
-src/components/            Floor plan and the "Getting here" section
-src/scripts/scroll.ts      Scroll position, floor plan highlight, card animations
-src/lib/paths.ts           withBase(), for paths that must follow the site's base
-src/pages/                 The tour page and the 404 page
-.github/workflows/         GitHub Pages deployment
-```
+**02 — ARCHITECTURAL DETAILS**
 
-## Assets and licenses
+</div>
 
-The code is released under the MIT License.
+<img src="https://res.cloudinary.com/kiaeejek/image/upload/v1797013623/761d0e37-8ab7-44f5-b084-9571b85b9c81.jpg" width="100%" alt="The Grand Estate - Property view three" />
 
-- **3D assets, textures and sky:** [Poly Haven](https://polyhaven.com), all [CC0](https://polyhaven.com/license). The full list is in `model/fetch_assets.py`: furniture, lamps and plants, trees, 21 PBR textures (stucco, plaster, oak and herringbone floors, terracotta tiles, clay roof tiles, stone, gravel, grass, fabrics, marble) and the `kloofendal_48d_partly_cloudy_puresky` sky.
-- **Everything else in the model** (walls, windows, roof, beds, kitchen, hedges, paintings) is generated by `model/build_house.py`, and the room photos are rendered from it.
-- **Icons:** [Phosphor](https://phosphoricons.com), MIT.
-- **Fonts:** Newsreader and Manrope, SIL Open Font License, from Fontsource.
-- **Draco decoder** in `public/draco/`: from three.js, Apache 2.0.
+<div align="center">
 
-Alder House, Larchford, Mill Lane, Larch Wood, Larch Brook and Hollins Farm are fictional.
+**03 — THE VISUAL EXPERIENCE**
+
+</div>
+
+---
+
+<div align="center">
+
+# ✦ ENTER THE EXPERIENCE
+
+### Don't just look at the property. Explore it.
+
+<a href="https://the-grand-estate.pages.dev/">
+<img src="https://img.shields.io/badge/LAUNCH_THE_GRAND_ESTATE-Visit_Live_Website-9B5CFF?style=for-the-badge&logo=googlechrome&logoColor=white" />
+</a>
+
+</div>
+
+---
+
+## ◈ THE EXPERIENCE FEATURES
+
+| FEATURE | DESCRIPTION |
+|:---|:---|
+| 3D Property Walkthrough | Explore a virtual architectural environment |
+| Scroll-Based Camera | Camera movement follows the visitor's scroll |
+| Cinematic Transitions | Smooth transitions between viewpoints |
+| Architectural Visualization | A digital presentation of the property |
+| Interactive Storytelling | Property information integrated into the journey |
+| Responsive Presentation | Designed for different screen sizes |
+
+## ◈ HOW WE BUILT IT
+
+**01 — CONCEPT**
+
+Creating a different approach to luxury property presentation.
+
+**02 — 3D ENVIRONMENT**
+
+Building the virtual architectural experience.
+
+**03 — CAMERA JOURNEY**
+
+Connecting scroll progression with camera viewpoints.
+
+**04 — WEB EXPERIENCE**
+
+Combining 3D visualization, animations, and website content.
+
+**05 — DEPLOYMENT**
+
+Publishing the experience for visitors around the world.
+
+## ◈ TECHNOLOGY STACK
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=astro,ts,threejs,react,blender,html,css,js&theme=dark" />
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/ASTRO-Framework-BC52EE?style=flat-square&logo=astro&logoColor=white" />
+<img src="https://img.shields.io/badge/THREE.JS-3D_Rendering-black?style=flat-square&logo=threedotjs" />
+<img src="https://img.shields.io/badge/TYPESCRIPT-Development-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+<img src="https://img.shields.io/badge/GSAP-Animation-88CE02?style=flat-square&logo=greensock&logoColor=black" />
+<img src="https://img.shields.io/badge/BLENDER-3D_Modeling-EA7600?style=flat-square&logo=blender&logoColor=white" />
+
+</div>
+
+---
+
+<div align="center">
+
+# ◈ THE PEOPLE BEHIND THE PROJECT
+
+**CREATIVITY IS A TEAM EFFORT.**
+
+</div>
+
+<table>
+<tr>
+<td align="center" width="33%">
+
+<img src="https://res.cloudinary.com/kiaeejek/image/upload/c_fill,g_face,w_300,h_300,r_max/v1796745507/Untitled_Design.png" width="145" height="145" alt="Founder" />
+
+### FOUNDER
+
+**Izhan Ali**
+
+OneZ Developers
+
+</td>
+<td align="center" width="33%">
+
+<img src="https://res.cloudinary.com/kiaeejek/image/upload/c_fill,g_face,w_300,h_300,r_max/v1796321686/942b3762-59b2-4e98-8851-23903044a1d6.png" width="145" height="145" alt="Team Member One" />
+
+### TEAM MEMBER
+
+**Creative Team**
+
+OneZ Developers
+
+</td>
+<td align="center" width="33%">
+
+<img src="https://res.cloudinary.com/kiaeejek/image/upload/c_fill,g_face,w_300,h_300,r_max/v1796321594/1a5420e8-a83a-45b8-8570-449a9747430a.png" width="145" height="145" alt="Team Member Two" />
+
+### TEAM MEMBER
+
+**Development Team**
+
+OneZ Developers
+
+</td>
+</tr>
+</table>
+
+---
+
+<div align="center">
+
+# ◈ MORE FROM ONEZ DEVELOPERS
+
+**A collection of digital experiences we've created.**
+
+</div>
+
+| PROJECT | LIVE PREVIEW | SOURCE |
+|:---|:---:|:---:|
+| THE GRAND ESTATE | [Explore](https://the-grand-estate.pages.dev/) | [GitHub](https://github.com/onezdevlopers-byte/THE-GRAND-ESTATE) |
+| ShopNova | [Explore](https://shopnova-5rd.pages.dev/) | [GitHub](https://github.com/onezdevlopers-byte/ShopNova) |
+| Ember Coffee | [Explore](https://ember-coffee-1tv.pages.dev/) | — |
+| Zara Website | [Explore](https://zarawebsitsample.netlify.app/) | — |
+| Flora by Janvi | [Explore](https://florabyjanvisample.netlify.app/) | — |
+| Rangravish | [Explore](https://rangravishsampledemo.izhanaliizhanali73.workers.dev/) | — |
+| Car Website | [Explore](https://square-king-93d5.izhanaliizhanali73.workers.dev/) | — |
+
+---
+
+<div align="center">
+
+<img src="https://res.cloudinary.com/kiaeejek/image/upload/v1796521780/Neon_Onez_Developers_Badge.png" width="135" alt="OneZ Developers Logo" />
+
+# ONEZ DEVELOPERS
+
+### WE DON'T JUST BUILD WEBSITES.
+### WE CREATE DIGITAL EXPERIENCES.
+
+We build modern websites, e-commerce stores, interactive digital experiences, and custom solutions for businesses worldwide.
+
+<br/>
+
+<a href="https://onezdevlopersportfolio.pages.dev/">
+<img src="https://img.shields.io/badge/VISIT_OUR_PORTFOLIO-9B5CFF?style=for-the-badge" />
+</a>
+
+<a href="https://github.com/onezdevlopers-byte">
+<img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github" />
+</a>
+
+<br/><br/>
+
+### CONNECT WITH ONEZ
+
+<a href="https://www.instagram.com/onez_devlopers/">
+<img src="https://img.shields.io/badge/INSTAGRAM-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
+</a>
+<a href="https://www.facebook.com/profile.php?id=61597356089561">
+<img src="https://img.shields.io/badge/FACEBOOK-1877F2?style=for-the-badge&logo=facebook&logoColor=white" />
+</a>
+<a href="https://x.com/OneZdevlopers">
+<img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" />
+</a>
+<a href="https://www.tiktok.com/@onezdevlopers">
+<img src="https://img.shields.io/badge/TIKTOK-000000?style=for-the-badge&logo=tiktok&logoColor=white" />
+</a>
+
+<br/><br/>
+
+**BUSINESS EMAIL**
+
+onezdevlopers@gmail.com
+
+<br/>
+
+</div>
+
+---
+
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=18&duration=3000&pause=1000&color=B987FF&center=true&vCenter=true&width=550&lines=THE+GRAND+ESTATE;EXPERIENCE+ARCHITECTURE+BEYOND+THE+SCREEN;POWERED+BY+ONEZ+DEVELOPERS" alt="Closing animation" />
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090014,50:381078,100:090014&height=120&section=footer" width="100%" />
+
+</div>
